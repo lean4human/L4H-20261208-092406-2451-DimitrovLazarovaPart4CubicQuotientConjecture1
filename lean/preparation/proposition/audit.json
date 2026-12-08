@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes n = 2 and k = 1 and includes composites as well as primes.",
+      "clause": "integer-domain",
+      "conclusion": "The comparison applies to each pair in the stated domains.",
+      "definitions": "The lower bounds identify these integer domains with subsets of ℕ.",
+      "dependencies": "Uses natural numbers and their usual order.",
+      "hypotheses": "The only source bounds are n ≥ 2 and k ≥ 1.",
+      "nonvacuity": "The admissible pairs include (2, 1) and (4, 2).",
+      "quantifiers": "Every integer n at least 2 and every integer k at least 1 is included.",
+      "scope_and_credit": "Conjecture 1 in §4, p. 13, applies to every such n and k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest admissible input n = 2, the only coprime residue in the source count is 1, so the totient is 1.",
+      "clause": "totient",
+      "conclusion": "The count is coerced to ℝ before entering the quotient.",
+      "definitions": "Mathlib counts integers represented by naturals below n that are coprime to n. For n ≥ 2, neither 0 nor n is coprime to n, so the endpoint convention gives the same count.",
+      "dependencies": "Uses Mathlib Nat.totient and the natural-to-real cast.",
+      "hypotheses": "The shared hypothesis n ≥ 2 ensures the endpoint equivalence.",
+      "nonvacuity": "The integer 1 is counted for every allowed n.",
+      "quantifiers": "Euler's totient is evaluated at every admissible n.",
+      "scope_and_credit": "The authors define Euler's totient in §1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one contributes a factor p + 1. For n = p^e the product consists of one factor.",
+      "clause": "dedekind-psi",
+      "conclusion": "The product computes the source Dedekind psi function and is then cast to ℝ.",
+      "definitions": "Nat.primeFactors and Nat.factorization supply the primes and exact exponents in the source factorization.",
+      "dependencies": "Uses the finite product over Nat.primeFactors with Nat.factorization. The pinned upstream psi_prod gives the same formula for n ≠ 0.",
+      "hypotheses": "For n ≥ 2 each included prime has positive multiplicity.",
+      "nonvacuity": "Every factor is positive on the source domain.",
+      "quantifiers": "The product runs once over every distinct prime divisor of each n.",
+      "scope_and_credit": "The authors give the prime-factorization definition in §1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisors 1 and n both count, and for n = 2 the sum is 3.",
+      "clause": "divisor-sum",
+      "conclusion": "The integer divisor sum is coerced to ℝ.",
+      "definitions": "The exponent-one divisor-sum function sums d^1 over the positive divisors.",
+      "dependencies": "Mathlib ArithmeticFunction.sigma_one_apply expands the Lean call into the sum of divisors.",
+      "hypotheses": "Every admissible n is positive.",
+      "nonvacuity": "The divisor 1 ensures positivity.",
+      "quantifiers": "The sum includes every positive divisor of each fixed n.",
+      "scope_and_credit": "The authors give the divisor sum in §1, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the expression is the left-hand side of Theorem 1.",
+      "clause": "left-quotient",
+      "conclusion": "The numerator sums the three 3k-th powers and the denominator multiplies the three k-th powers.",
+      "definitions": "Each exponent is a natural exponent on the real value of the corresponding arithmetic function.",
+      "dependencies": "Uses the three arithmetic-function bindings, real powers with natural exponent, real addition, multiplication and division.",
+      "hypotheses": "The three values are positive for n ≥ 2.",
+      "nonvacuity": "Positivity of all three factors makes the real division ordinary division by a positive denominator.",
+      "quantifiers": "The same k supplies the three numerator powers and three denominator powers.",
+      "scope_and_credit": "This is the left-hand side of Conjecture 1, §4, p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the bound expands to (3n³ + 3n² + 9n + 1)/(n³ + n² − n − 1), as in Theorem 1. At prime n, φ(n) = n − 1 and ψ(n) = σ(n) = n + 1 give equality for each k.",
+      "clause": "right-quotient-and-direction",
+      "conclusion": "The left quotient is at least the right quotient. The right numerator has coefficient 2 on (n + 1)^(3k), and the denominator has exponents 2k and k, respectively.",
+      "definitions": "The bound is formed from real n + 1 and n − 1 with ordinary natural powers.",
+      "dependencies": "Uses let nReal : ℝ := n, the order on ℝ, and real arithmetic with natural powers.",
+      "hypotheses": "The source bounds imply n − 1 ≥ 1 and n + 1 ≥ 3.",
+      "nonvacuity": "The right denominator is always positive. The pair (2, 1) attains equality.",
+      "quantifiers": "The same n and k appear on both sides of the weak inequality.",
+      "scope_and_credit": "Dimitrov and Lazarova pose the full weak inequality in §4. The prime equality and the k = 1 case account for the bound. The fixed TrureTuring result proves the full range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "692629012fd5c08d5a42d7100b3acaabdb6e939731703a1657872a8327525369",
+  "repository": "lean4human/L4H-20261208-092406-2451-DimitrovLazarovaPart4CubicQuotientConjecture1",
+  "reviewer_operation": "site-review-l2F3jbDsxy4gBUjg6ASVkQX7f31UerYipoT6Mn3DgWg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final publisher PDF gives the complete statement on p. 13 and the three arithmetic functions on pp. 1–2. Comparing its display term by term confirms the frozen manuscript and the bilingual request, with the actual registered Lean file matching the portal input byte for byte. The integer bounds, real quotient arithmetic and weak inequality all agree. Section 4 states four distinct conjectures and §5 records their status at publication. Theorem 1 on p. 2 supplies exactly the k = 1 specialization by polynomial expansion. For the full positive-power family, the independent Lean build checks the frozen proposition using the separately credited upstream theorem at the cited commit.",
+  "source_digest": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a",
+  "target_id": "proposition"
+}

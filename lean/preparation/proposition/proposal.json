@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\geq 2$ and $k\\geq 1$",
+      "id": "integer-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Euler’s totient is $\\varphi(n)=\\#\\{a\\in\\mathbb{Z}:1\\leq a\\leq n,\\ \\gcd(a,n)=1\\}$.",
+      "id": "totient",
+      "lean_fragment": "let phiReal : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\psi(n)=\\prod_{p\\mid n}p^{v_p(n)-1}(p+1)$",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n.primeFactors.prod (fun p =>\n      p ^ (n.factorization p - 1) * (p + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum-of-divisors function is $\\sigma(n)=\\sum_{d\\mid n,\\ d>0}d$.",
+      "id": "divisor-sum",
+      "lean_fragment": "let sigmaReal : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\varphi(n)^{3k}+\\psi(n)^{3k}+\\sigma(n)^{3k}}\n     {\\varphi(n)^k\\psi(n)^k\\sigma(n)^k}",
+      "id": "left-quotient",
+      "lean_fragment": "(phiReal ^ (3 * k) + psiReal ^ (3 * k) + sigmaReal ^ (3 * k)) /\n        (phiReal ^ k * psiReal ^ k * sigmaReal ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\geq\n\\frac{2(n+1)^{3k}+(n-1)^{3k}}\n     {(n+1)^{2k}(n-1)^k}.",
+      "id": "right-quotient-and-direction",
+      "lean_fragment": "≥\n      (2 * (nReal + 1) ^ (3 * k) + (nReal - 1) ^ (3 * k)) /\n        ((nReal + 1) ^ (2 * k) * (nReal - 1) ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2b2f11773bd417968a77feacd70779c0697e84d",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 1 states the lower bound for every integer n ≥ 2 and k ≥ 1. Each prime n attains the proposed bound for every k.",
+      "credit": "Stoyan Dimitrov and Meglena Lazarova posed Conjecture 1 in Mathematics 14(21), 3935 (2026), DOI 10.3390/math14213935, §4, p. 13. Their Theorem 1, equation (1), p. 2, proves the k = 1 case. TrureTuring proves the full inequality in DimitrovPartFourC1.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Theorem 1 gives a sharp lower bound for the cubic quotient of the Euler totient, Dedekind psi and sum-of-divisors values. The authors ask whether the same pattern persists after taking arbitrary positive integer powers of the three values.",
+      "statement": "For every pair of integers $n\\geq 2$ and $k\\geq 1$, does the following inequality hold?\n\n$$\n\\frac{\\varphi(n)^{3k}+\\psi(n)^{3k}+\\sigma(n)^{3k}}\n     {\\varphi(n)^k\\psi(n)^k\\sigma(n)^k}\n\\geq\n\\frac{2(n+1)^{3k}+(n-1)^{3k}}\n     {(n+1)^{2k}(n-1)^k}.\n$$",
+      "title": "Dimitrov and Lazarova’s Part 4 Conjecture 1 on a quotient of powers of φ, ψ and σ"
+    },
+    "zh": {
+      "contribution": "猜想 1 给出所有整数 n ≥ 2、k ≥ 1 的下界。任意素数 n 在每个允许的 k 下均取等号。",
+      "credit": "Stoyan Dimitrov 和 Meglena Lazarova 在 Mathematics 14(21), 3935（2026）第 13 页第 4 节提出猜想 1，DOI 为 10.3390/math14213935。两位作者在第 2 页定理 1 的式 (1) 证明了 k = 1。TrureTuring 在提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 DimitrovPartFourC1.result 中给出全范围证明。",
+      "motivation": "原论文的定理 1 给出欧拉函数、戴德金 ψ 函数和正因数和函数的立方和除以三者之积的最佳下界。作者考察先对三个函数值取任意正整数次幂后，是否仍有同样形式的下界。",
+      "statement": "对任意整数 $n\\geq 2$ 和 $k\\geq 1$，下列不等式是否成立？\n\n$$\n\\frac{\\varphi(n)^{3k}+\\psi(n)^{3k}+\\sigma(n)^{3k}}\n     {\\varphi(n)^k\\psi(n)^k\\sigma(n)^k}\n\\geq\n\\frac{2(n+1)^{3k}+(n-1)^{3k}}\n     {(n+1)^{2k}(n-1)^k}.\n$$",
+      "title": "Dimitrov 与 Lazarova 第四篇关于 φ、ψ、σ 幂商的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092406-2451-DimitrovLazarovaPart4CubicQuotientConjecture1",
+  "review_scope": {
+    "boundary_cases": "The target admits n = 2 and k = 1. It contains every composite and prime in range, and each denominator is positive.",
+    "correspondence": {
+      "conclusion": "The sum of the three 3k-th powers divided by the product of their k-th powers is at least the specified quotient of powers of n + 1 and n − 1.",
+      "correspondence": "The frozen English manuscript, Chinese submission, formal target and portal Lean input preserve the same universal quantifiers, arithmetic values, exponents, coefficients, division and weak comparison. Real coercions precede the powers and subtraction.",
+      "definitions": "Nat.totient counts the coprime residues, the finite prime product is Dedekind psi, and ArithmeticFunction.sigma 1 sums positive divisors.",
+      "hypotheses": "The two integers vary over n ≥ 2 and k ≥ 1, as recorded by the equivalent natural-number bounds.",
+      "reviewer": "site-review-l2F3jbDsxy4gBUjg6ASVkQX7f31UerYipoT6Mn3DgWg",
+      "scope": "The target covers all of Conjecture 1. Conjectures 2, 3 and 4 use pairwise products, pairwise sums and mixed products, respectively. Theorem 1 gives the exponent-one specialization.",
+      "source_statement": "Mathematics 14(21), 3935, DOI 10.3390/math14213935, final published version of 28 October 2026, §4, Conjecture 1, p. 13. Section 1, pp. 1–2, defines the functions."
+    },
+    "dependencies": "The source uses the functions of §1. The frozen Lean declaration imports Mathlib. The full proof cites the pinned TrureTuring theorem and its psi_prod bridge.",
+    "domains": "Natural n and k with the specified lower bounds and real-valued quotient arithmetic. Natural arithmetic is used to construct the integer-valued Dedekind psi function.",
+    "nonvacuity": "The pair n = 2, k = 1 has φ(n) = 1 and ψ(n) = σ(n) = 3 and both sides equal 55/9. The admissible pair n = 4, k = 2 includes a composite and an exponent beyond the paper's Theorem 1.",
+    "preparer": "site-publication-a2b2f11773bd417968a77feacd70779c0697e84d",
+    "reviewer": "site-review-l2F3jbDsxy4gBUjg6ASVkQX7f31UerYipoT6Mn3DgWg",
+    "source_sha256": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a",
+    "target_digest": "ac8ac80bf92a7903778fb09ed2bf3c33143e037154ebbd2bc1896162edcd19a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stoyan Dimitrov",
+      "Meglena Lazarova"
+    ],
+    "locator": "DOI 10.3390/math14213935, §4, Conjecture 1, p. 13. Definitions in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Stoyan Dimitrov and Meglena Lazarova pose the full conjecture in §4. Their Theorem 1 (p. 2, equation (1)) proves k = 1. TrureTuring’s DimitrovPartFourC1.result proves the full range in Lean at the cited commit.",
+    "revision": "a2b2f11773bd417968a77feacd70779c0697e84d",
+    "sha256": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a"
+  },
+  "source_digest": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a",
+  "sources": {
+    "README.md": {
+      "sha256": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n    let psi : ℕ := n.primeFactors.prod (fun p =>\n      p ^ (n.factorization p - 1) * (p + 1))\n    let phiReal : ℝ := Nat.totient n\n    let psiReal : ℝ := psi\n    let sigmaReal : ℝ := ArithmeticFunction.sigma 1 n\n    let nReal : ℝ := n\n    (phiReal ^ (3 * k) + psiReal ^ (3 * k) + sigmaReal ^ (3 * k)) /\n        (phiReal ^ k * psiReal ^ k * sigmaReal ^ k) ≥\n      (2 * (nReal + 1) ^ (3 * k) + (nReal - 1) ^ (3 * k)) /\n        ((nReal + 1) ^ (2 * k) * (nReal - 1) ^ k)\n",
+    "state": "preparing",
+    "target_digest": "ac8ac80bf92a7903778fb09ed2bf3c33143e037154ebbd2bc1896162edcd19a8"
+  },
+  "target_id": "proposition"
+}

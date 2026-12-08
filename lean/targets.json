@@ -24,6 +24,30 @@
           "value": "猜想把定理 1 从 $k=1$ 推广到所有正整数 $k$。对每个 $k$，素数 $n$ 都达到所给下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target admits n = 2 and k = 1. It contains every composite and prime in range, and each denominator is positive.",
+        "correspondence": {
+          "conclusion": "The sum of the three 3k-th powers divided by the product of their k-th powers is at least the specified quotient of powers of n + 1 and n − 1.",
+          "correspondence": "The frozen English manuscript, Chinese submission, formal target and portal Lean input preserve the same universal quantifiers, arithmetic values, exponents, coefficients, division and weak comparison. Real coercions precede the powers and subtraction.",
+          "definitions": "Nat.totient counts the coprime residues, the finite prime product is Dedekind psi, and ArithmeticFunction.sigma 1 sums positive divisors.",
+          "hypotheses": "The two integers vary over n ≥ 2 and k ≥ 1, as recorded by the equivalent natural-number bounds.",
+          "reviewer": "site-review-l2F3jbDsxy4gBUjg6ASVkQX7f31UerYipoT6Mn3DgWg",
+          "scope": "The target covers all of Conjecture 1. Conjectures 2, 3 and 4 use pairwise products, pairwise sums and mixed products, respectively. Theorem 1 gives the exponent-one specialization.",
+          "source_statement": "Mathematics 14(21), 3935, DOI 10.3390/math14213935, final published version of 28 October 2026, §4, Conjecture 1, p. 13. Section 1, pp. 1–2, defines the functions."
+        },
+        "dependencies": "The source uses the functions of §1. The frozen Lean declaration imports Mathlib. The full proof cites the pinned TrureTuring theorem and its psi_prod bridge.",
+        "domains": "Natural n and k with the specified lower bounds and real-valued quotient arithmetic. Natural arithmetic is used to construct the integer-valued Dedekind psi function.",
+        "evidence": {
+          "audit_sha256": "b60d2201f0dd6634bded5a6e865f946a717719af22d275e93dc60fdc90a7e7cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "692629012fd5c08d5a42d7100b3acaabdb6e939731703a1657872a8327525369"
+        },
+        "nonvacuity": "The pair n = 2, k = 1 has φ(n) = 1 and ψ(n) = σ(n) = 3 and both sides equal 55/9. The admissible pair n = 4, k = 2 includes a composite and an exponent beyond the paper's Theorem 1.",
+        "preparer": "site-publication-a2b2f11773bd417968a77feacd70779c0697e84d",
+        "reviewer": "site-review-l2F3jbDsxy4gBUjg6ASVkQX7f31UerYipoT6Mn3DgWg",
+        "source_sha256": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a",
+        "target_digest": "ac8ac80bf92a7903778fb09ed2bf3c33143e037154ebbd2bc1896162edcd19a8"
+      },
       "source": {
         "authors": [
           "Stoyan Dimitrov",
@@ -35,7 +59,7 @@
         "revision": "a2b2f11773bd417968a77feacd70779c0697e84d",
         "sha256": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac8ac80bf92a7903778fb09ed2bf3c33143e037154ebbd2bc1896162edcd19a8"
     }
   }
