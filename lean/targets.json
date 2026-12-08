@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092406-2451-DimitrovLazarovaPart4CubicQuotientConjecture1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\geq 2$ and $k\\geq 1$, does the following inequality hold?\n\n$$\n\\frac{\\varphi(n)^{3k}+\\psi(n)^{3k}+\\sigma(n)^{3k}}\n     {\\varphi(n)^k\\psi(n)^k\\sigma(n)^k}\n\\geq\n\\frac{2(n+1)^{3k}+(n-1)^{3k}}\n     {(n+1)^{2k}(n-1)^k}.\n$$",
+          "title": "Dimitrov and Lazarova’s Part 4 Conjecture 1 on a quotient of powers of φ, ψ and σ",
+          "value": "The conjecture extends Theorem 1 from k = 1 to every positive integer k. The proposed lower bound is attained at prime n for each k."
+        },
+        "zh": {
+          "statement": "对任意整数 $n\\geq 2$ 和 $k\\geq 1$，下列不等式是否成立？\n\n$$\n\\frac{\\varphi(n)^{3k}+\\psi(n)^{3k}+\\sigma(n)^{3k}}\n     {\\varphi(n)^k\\psi(n)^k\\sigma(n)^k}\n\\geq\n\\frac{2(n+1)^{3k}+(n-1)^{3k}}\n     {(n+1)^{2k}(n-1)^k}.\n$$",
+          "title": "Dimitrov 与 Lazarova 第四篇关于 φ、ψ、σ 幂商的猜想 1",
+          "value": "猜想把定理 1 从 $k=1$ 推广到所有正整数 $k$。对每个 $k$，素数 $n$ 都达到所给下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stoyan Dimitrov",
+          "Meglena Lazarova"
+        ],
+        "locator": "DOI 10.3390/math14213935, §4, Conjecture 1, p. 13. Definitions in §1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Stoyan Dimitrov and Meglena Lazarova pose the full conjecture in §4. Their Theorem 1 (p. 2, equation (1)) proves k = 1. TrureTuring’s DimitrovPartFourC1.result proves the full range in Lean at the cited commit.",
+        "revision": "a2b2f11773bd417968a77feacd70779c0697e84d",
+        "sha256": "98662b7f5d0c444f19fbc696d6f333b47c0fa7554a89fc8369c15a0dc665107a"
+      },
+      "state": "preparing",
+      "target_digest": "ac8ac80bf92a7903778fb09ed2bf3c33143e037154ebbd2bc1896162edcd19a8"
+    }
+  }
 }
